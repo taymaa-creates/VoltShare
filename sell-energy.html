@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltShare Solar | Sell Energy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="sell">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html"><img class="brand-mark" src="logo/logo.png" alt="VoltShare Solar logo"><span>VoltShare Solar<small>Lebanon energy exchange</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" data-menu-toggle>Menu</button>
+      <nav class="main-nav" data-menu>
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="about.html" data-nav="about">About</a>
+        <a href="services.html" data-nav="services">Services</a>
+        <a href="marketplace.html" data-nav="marketplace">Marketplace</a>
+        <a href="sell-energy.html" data-nav="sell">Sell Energy</a>
+        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="auth.html">Login</a>
+        <a class="button button-primary" href="dashboard.html">Open Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-hero compact-hero">
+      <div class="container">
+        <span class="eyebrow">Sell energy</span>
+        <h1>List your excess solar production and reach local buyers.</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container dashboard-grid">
+        <section class="panel-card">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Producer form</span>
+              <h2>Create a new energy offer</h2>
+            </div>
+          </div>
+          <form id="listingForm" class="stack-form">
+            <label class="form-field">
+              <span>Producer name</span>
+              <input type="text" id="listingSellerName" value="Maya Haddad Residence" required>
+            </label>
+            <label class="form-field">
+              <span>Seller type</span>
+              <select id="listingSellerType">
+                <option>Household</option>
+                <option>Business</option>
+                <option>Hospital</option>
+                <option>Community</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Location</span>
+              <select id="listingLocation">
+                <option>Beirut</option>
+                <option>Jounieh</option>
+                <option>Baabda</option>
+                <option>Aley</option>
+                <option>Metn</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Energy amount (kWh)</span>
+              <input type="number" id="listingEnergy" min="1" step="0.1" placeholder="25" required>
+            </label>
+            <label class="form-field">
+              <span>Price per kWh (credits)</span>
+              <input type="number" id="listingPrice" min="1" step="0.01" placeholder="4.75" required>
+            </label>
+            <label class="form-field">
+              <span>Availability window</span>
+              <input type="text" id="listingAvailability" placeholder="Today 13:00 - 18:00" required>
+            </label>
+            <button class="button button-primary" type="submit">Publish offer</button>
+          </form>
+        </section>
+
+        <section class="dashboard-main">
+          <div class="stat-grid">
+            <article class="stat-card">
+              <span>Current seller credits</span>
+              <strong id="sellerCreditBalance">0 credits</strong>
+            </article>
+            <article class="stat-card">
+              <span>Offers created</span>
+              <strong id="sellerOfferCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Energy sold</span>
+              <strong id="sellerEnergySold">0 kWh</strong>
+            </article>
+          </div>
+
+          <section class="table-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Dashboard preview</span>
+                <h2>Your active offers</h2>
+              </div>
+            </div>
+            <div class="card-list" id="sellerListingPreview"></div>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="index.html"><img class="brand-mark" src="logo/logo.png" alt="VoltShare Solar logo"><span>VoltShare Solar</span></a>
+        <p>Turn excess solar output into savings while supporting cleaner local power.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

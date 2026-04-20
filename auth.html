@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltShare Solar | Login & Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="auth">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html"><img class="brand-mark" src="logo/logo.png" alt="VoltShare Solar logo"><span>VoltShare Solar<small>Lebanon energy exchange</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" data-menu-toggle>Menu</button>
+      <nav class="main-nav" data-menu>
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="about.html" data-nav="about">About</a>
+        <a href="services.html" data-nav="services">Services</a>
+        <a href="marketplace.html" data-nav="marketplace">Marketplace</a>
+        <a href="sell-energy.html" data-nav="sell">Sell Energy</a>
+        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="button button-primary" href="dashboard.html">Demo dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-layout">
+    <section class="auth-side">
+      <span class="eyebrow">Secure access</span>
+      <h1>Sign in to manage your solar credits and marketplace activity.</h1>
+      <p>Authentication is implemented as a mock local flow using shared browser state, suitable for a front-end prototype and future API integration.</p>
+      <div class="hero-metrics">
+        <article class="metric-tile">
+          <span>Users</span>
+          <strong>3 demo profiles</strong>
+          <small>Buyer, seller, and hybrid roles</small>
+        </article>
+        <article class="metric-tile">
+          <span>Security path</span>
+          <strong>JWT-ready</strong>
+          <small>Front-end structure prepared for token-based auth integration</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="tab-row">
+        <button class="tab-button is-active" type="button" data-auth-tab="login">Login</button>
+        <button class="tab-button" type="button" data-auth-tab="signup">Sign up</button>
+      </div>
+
+      <form class="stack-form auth-form is-active" data-auth-panel="login" id="loginForm">
+        <label class="form-field">
+          <span>Email</span>
+          <input type="email" id="loginEmail" value="maya@voltshare.com" required>
+        </label>
+        <label class="form-field">
+          <span>Password</span>
+          <input type="password" id="loginPassword" value="voltshare123" required>
+        </label>
+        <button class="button button-primary" type="submit">Login</button>
+      </form>
+
+      <form class="stack-form auth-form" data-auth-panel="signup" id="signupForm">
+        <label class="form-field">
+          <span>Full name</span>
+          <input type="text" id="signupName" required>
+        </label>
+        <label class="form-field">
+          <span>Email</span>
+          <input type="email" id="signupEmail" required>
+        </label>
+        <label class="form-field">
+          <span>Role</span>
+          <select id="signupRole">
+            <option value="Hybrid">Hybrid user</option>
+            <option value="Buyer">Buyer</option>
+            <option value="Seller">Seller</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Password</span>
+          <input type="password" id="signupPassword" required>
+        </label>
+        <button class="button button-primary" type="submit">Create account</button>
+      </form>
+
+      <p class="helper-text">Use the default login values above for the seeded demo account, or create a new mock user.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

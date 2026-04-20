@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltShare Solar | Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="marketplace">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html"><img class="brand-mark" src="logo/logo.png" alt="VoltShare Solar logo"><span>VoltShare Solar<small>Lebanon energy exchange</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" data-menu-toggle>Menu</button>
+      <nav class="main-nav" data-menu>
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="about.html" data-nav="about">About</a>
+        <a href="services.html" data-nav="services">Services</a>
+        <a href="marketplace.html" data-nav="marketplace">Marketplace</a>
+        <a href="sell-energy.html" data-nav="sell">Sell Energy</a>
+        <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+        <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link" href="auth.html">Login</a>
+        <a class="button button-primary" href="dashboard.html">Open Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-hero compact-hero">
+      <div class="container">
+        <span class="eyebrow">Marketplace</span>
+        <h1>Browse verified solar energy offers and trade using credits.</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container dashboard-grid">
+        <aside class="control-panel">
+          <div class="panel-head">
+            <h2>Filter offers</h2>
+            <p>Focus on the best fit for your budget and location.</p>
+          </div>
+          <label class="form-field">
+            <span>Location</span>
+            <select id="marketFilterLocation">
+              <option value="all">All locations</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Seller type</span>
+            <select id="marketFilterType">
+              <option value="all">All seller types</option>
+              <option value="Household">Household</option>
+              <option value="Business">Business</option>
+              <option value="Hospital">Hospital</option>
+              <option value="Community">Community</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Sort by</span>
+            <select id="marketSort">
+              <option value="price-asc">Lowest price</option>
+              <option value="price-desc">Highest price</option>
+              <option value="energy-desc">Most kWh</option>
+            </select>
+          </label>
+          <button class="button button-secondary" type="button" id="resetMarketplaceFilters">Reset filters</button>
+          <div class="mini-stat">
+            <span>Buyer wallet</span>
+            <strong id="marketplaceCreditBalance">0 credits</strong>
+          </div>
+        </aside>
+
+        <div class="dashboard-main">
+          <section class="stat-grid">
+            <article class="stat-card">
+              <span>Open listings</span>
+              <strong id="listingCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Average price</span>
+              <strong id="averagePrice">0 cr/kWh</strong>
+            </article>
+            <article class="stat-card">
+              <span>Available energy</span>
+              <strong id="availableEnergy">0 kWh</strong>
+            </article>
+          </section>
+
+          <section class="table-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Live offers</span>
+                <h2>Available solar energy</h2>
+              </div>
+              <p id="marketplaceSummary"></p>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Seller</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Available</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="marketplaceRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="split-panels">
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <span class="eyebrow">Community support</span>
+                  <h2>Donate credits</h2>
+                </div>
+              </div>
+              <form id="donationForm" class="stack-form">
+                <label class="form-field">
+                  <span>Recipient</span>
+                  <select id="donationRecipient"></select>
+                </label>
+                <label class="form-field">
+                  <span>Credits to donate</span>
+                  <input type="number" id="donationAmount" min="1" value="10" required>
+                </label>
+                <button class="button button-primary" type="submit">Send donation</button>
+              </form>
+            </article>
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <span class="eyebrow">Notifications</span>
+                  <h2>Recent marketplace updates</h2>
+                </div>
+              </div>
+              <div class="notification-list" id="notificationList"></div>
+            </article>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="index.html"><img class="brand-mark" src="logo/logo.png" alt="VoltShare Solar logo"><span>VoltShare Solar</span></a>
+        <p>Browse, trade, and support cleaner energy access across Lebanon.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
